@@ -38,6 +38,7 @@
 	<li>imranfish.xmlextensions</li>
 	<li>niilo007.niilosqol</li>
 	<li>redmattis.bsfurniture</li>
+	<li>oskarpotocki.vfe.medieval2</li>
   </loadAfter>
   <incompatibleWith>
 	<li>CETeam.CombatExtended</li>

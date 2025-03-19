@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- Wine -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VFEM2_Plant_Grape"]/plant/sowResearchPrerequisites/li[text()="VFEM2_Wine"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VFEM2_WineBarrel"]/researchPrerequisites/li[text()="VFEM2_Wine"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="VFEM2_Make_Must"]/researchPrerequisite</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ResearchProjectDef[defName="VFEM2_Wine"]</xpath>
+	</Operation>
+
+</Patch>

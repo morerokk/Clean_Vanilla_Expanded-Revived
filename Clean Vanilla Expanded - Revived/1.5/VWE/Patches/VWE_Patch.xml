@@ -21,8 +21,8 @@
 		<xpath>/Defs/ThingDef[defName="VWE_SmokeGrenade"]/costList</xpath>
 		<value>
 			<costList>
-			  <Chemfuel>80</Chemfuel>
-			  <Steel>10</Steel>
+				<Chemfuel>80</Chemfuel>
+				<Steel>10</Steel>
 			</costList>
 		</value>
 	</Operation>
@@ -35,23 +35,23 @@
 			<li>Vanilla Weapons Expanded - Grenades</li>
 		</mods>
 		<nomatch Class="PatchOperationSequence">
-		<operations>
-			<li Class="PatchOperationRemove">
-				<xpath>/Defs/ThingDef[
+			<operations>
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/ThingDef[
 				@Name="BaseOPToxMakeableGrenade" or
 				@Name="BaseOPToxGrenadeProjectile" or
 				defName="VWE_ToxicGrenade" or
 				defName="VWE_Projectile_ToxicGrenade" or
 				defName="VWE_FlashGrenade" or
-				defName="VWE_Projectile_FlashGrenade"]</xpath>
-			</li>
+				defName="VWE_Projectile_FlashGrenade"]					</xpath>
+				</li>
 
-			<li Class="PatchOperationRemove">
-				<xpath>/Defs/ResearchProjectDef[defName="VWE_TacticalGrenades"]</xpath>
-			</li>
-		</operations>
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/ResearchProjectDef[defName="VWE_TacticalGrenades"]</xpath>
+				</li>
+			</operations>
 		</nomatch>
-	</Operation>	
+	</Operation>
 
 	<!-- MeleeMedieval.xml -->
 	<Operation Class="PatchOperationRemove">
@@ -59,15 +59,15 @@
 		defName="VWE_MeleeWeapon_Pickaxe" or
 		defName="VWE_MeleeWeapon_Hammer" or
 		defName="VWE_MeleeWeapon_BattleAxe" or
-		defName="VWE_MeleeWeapon_Halberd"]</xpath>
+		defName="VWE_MeleeWeapon_Halberd"]		</xpath>
 	</Operation>
 
-<!-- MeleeNeolithic.xml -->
+	<!-- MeleeNeolithic.xml -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[defName="VWE_MeleeWeapon_Axe"]</xpath>
 	</Operation>
 
-<!-- RangedIndustrialConsumable.xml -->
+	<!-- RangedIndustrialConsumable.xml -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName="VWE_Gun_RocketLauncher"]/statBases/WorkToMake</xpath>
 		<value>
@@ -75,7 +75,7 @@
 		</value>
 	</Operation>
 
-<!-- RangedMedieval.xml -->
+	<!-- RangedMedieval.xml -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName="VWE_Arrow_Bolt"]/projectile/armorPenetrationBase</xpath>
 		<value>
@@ -98,14 +98,14 @@
 		defName="VWE_Throwing_Knives" or
 		defName="VWE_FlyingBlade" or
 		defName="VWE_Tool_Whip" or
-		defName="VWE_WhipSlash"]</xpath>
+		defName="VWE_WhipSlash"]		</xpath>
 	</Operation>
 
-<!-- RangedNeolithic.xml -->
+	<!-- RangedNeolithic.xml -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="VWE_Throwing_Rocks" or
-		defName="VWE_Rock"]</xpath>
+		defName="VWE_Rock"]		</xpath>
 	</Operation>
 
 	<!-- <Operation Class="PatchOperationFindMod">
@@ -127,7 +127,7 @@
 		</nomatch>
 	</Operation> -->
 
-<!-- RangedSpacer.xml -->
+	<!-- RangedSpacer.xml -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName="VWE_Gun_ChargePistol" or defName="VWE_Gun_ChargeShotgun" or defName="VWE_Gun_ChargeSMG"]/recipeMaker/skillRequirements</xpath>
 		<value>
@@ -197,20 +197,20 @@
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName="VWE_Gun_ChargeMinigun"]/recipeMaker/researchPrerequisite</xpath>
 		<value>
-			<researchPrerequisite Inherit="False"></researchPrerequisite>
+			<researchPrerequisite Inherit="False"/>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/ThingDef[defName="VWE_Gun_ChargeMinigun"]/recipeMaker</xpath>
 		<value>
 			<researchPrerequisites Inherit="False">
-			  <li>ChargedShot</li>
-			  <li>MultibarrelWeapons</li>
+				<li>ChargedShot</li>
+				<li>MultibarrelWeapons</li>
 			</researchPrerequisites>
 		</value>
 	</Operation>
 
-<!-- MeleeIndustrial.xml -->
+	<!-- MeleeIndustrial.xml -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="VWE_MeleeWeapon_Shovel" or
@@ -218,10 +218,10 @@
 		defName="VWE_MeleeWeapon_CombatKnife" or
 		defName="VWE_MeleeWeapon_Wrench" or
 		defName="VWE_MeleeWeapon_Cleaver" or
-		defName="VWE_MeleeWeapon_Scalpel"]</xpath>
+		defName="VWE_MeleeWeapon_Scalpel"]		</xpath>
 	</Operation>
 
-<!-- RangedIndustrialExpanded.xml -->
+	<!-- RangedIndustrialExpanded.xml -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/ThingDef[defName="VWE_Bow_Compound"]</xpath>
 		<value>
@@ -266,7 +266,7 @@
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName="VWE_Gun_AntiMaterialRifle"]/costList/ComponentIndustrial</xpath>
 		<value>
-			 <ComponentIndustrial>10</ComponentIndustrial>
+			<ComponentIndustrial>10</ComponentIndustrial>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationRemove">
@@ -304,21 +304,21 @@
 		defName="VWE_Bullet_Carbine" or
 		defName="VWE_Gun_Carbine" or
 		defName="Bullet_MarksmanRifle" or
-		defName="VWE_Gun_MarksmanRifle"]</xpath>
+		defName="VWE_Gun_MarksmanRifle"]		</xpath>
 	</Operation>
 
-<!-- RangedSpacerConsumable.xml -->
+	<!-- RangedSpacerConsumable.xml -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName="VWE_Gun_ChargeRocketLauncher"]/recipeMaker/recipeUsers</xpath>
 		<value>
-		  <recipeUsers Inherit="False">
-			<li>FabricationBench</li>
-		  </recipeUsers>
+			<recipeUsers Inherit="False">
+				<li>FabricationBench</li>
+			</recipeUsers>
 		</value>
 	</Operation>
 	
 
-<!-- ResearchProjects_Various.xml -->
+	<!-- ResearchProjects_Various.xml -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ResearchProjectDef[defName="VWE_Crossbow"]/prerequisites</xpath>
 		<value>
@@ -338,13 +338,21 @@
 			</prerequisites>
 		</value>
 	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ResearchProjectDef[defName="VWE_Gunpowder"]/prerequisites</xpath>
+		<nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="VWE_Gunpowder"]</xpath>
+            <value>
+                <prerequisites />
+            </value>
+		</nomatch>
+	</Operation>
 	
 	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ResearchProjectDef[defName="VWE_Gunpowder"]</xpath>
+		<xpath>/Defs/ResearchProjectDef[defName="VWE_Gunpowder"]/prerequisites</xpath>
 		<value>
-			<prerequisites>
-				<li>Smithing</li>
-			</prerequisites>
+			<li>Smithing</li>
 		</value>
 	</Operation>
 	
@@ -353,7 +361,7 @@
 			<li>Vanilla Furniture Expanded - Security</li>
 		</mods>
 		<nomatch Class="PatchOperationRemove">
-				<xpath>/Defs/ResearchProjectDef[defName="VWE_TrenchWarfare"]</xpath>
+			<xpath>/Defs/ResearchProjectDef[defName="VWE_TrenchWarfare"]</xpath>
 		</nomatch>
 	</Operation>
 
@@ -369,12 +377,12 @@
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ResearchProjectDef[
 		defName="VWE_Tools" or
-		defName="VWE_SpecializedFirearms"]</xpath>
+		defName="VWE_SpecializedFirearms"]		</xpath>
 	</Operation>
 
-<!-- Achievements.xml -->
+	<!-- Achievements.xml -->
 	<Operation Class="PatchOperationRemove">
-	  <xpath>Defs/AchievementsExpanded.AchievementDef[defName="poshRockLobber" or defName="gunsGallore"]</xpath>
+		<xpath>Defs/AchievementsExpanded.AchievementDef[defName="poshRockLobber" or defName="gunsGallore"]</xpath>
 	</Operation>
 	
 </Patch>

@@ -304,29 +304,29 @@
   </Operation>
 	
 	
-	<!-- Vanilla Factions Expanded - Vikings compatability -->
-  <!--<Operation Class="PatchOperationFindMod">
+	<!-- Vanilla Factions Expanded - Medieval 2 compatability -->
+  <Operation Class="PatchOperationFindMod">
 		<mods>
-			<li>Vanilla Factions Expanded - Vikings</li>
+			<li>Vanilla Factions Expanded - Medieval 2</li>
 		</mods>
 		<match Class="PatchOperationSequence">
 		<operations>
 			<li Class="PatchOperationRemove">
 				<xpath>/Defs/ThingDef[
-				defName="VFEV_FurBed" or 
-				defName="VFEV_DoubleFurBed"]/comps/li[@Class = "CompProperties_AffectedByFacilities"]/linkableFacilities/li[
+				defName="VFEM2_FurBed" or 
+				defName="VFEM2_DoubleFurBed"]/comps/li[@Class = "CompProperties_AffectedByFacilities"]/linkableFacilities/li[
 				text()="Table_Wardrobe" or 
 				text()="Table_LightEndTable"]</xpath>
 			</li>
 			<li Class="PatchOperationRemove">
 				<xpath>/Defs/ThingDef[
-				defName="VFEV_FurBed" or 
-				defName="VFEV_DoubleFurBed"
+				defName="VFEM2_FurBed" or 
+				defName="VFEM2_DoubleFurBed"
 				]/researchPrerequisites</xpath>
 			</li>
 		</operations>
 		</match>
-	</Operation>-->
+	</Operation>
 
 
   <!-- Vanilla Factions Expanded - Tribals compatability -->

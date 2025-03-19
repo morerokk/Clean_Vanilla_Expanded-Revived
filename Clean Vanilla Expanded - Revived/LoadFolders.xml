@@ -37,5 +37,6 @@
 		<li IfModActive="vanillaexpanded.vwe" IfModNotActive="CETeam.CombatExtended">1.5/VWE</li>
 		<li IfModActive="vanillaexpanded.vwec" IfModNotActive="CETeam.CombatExtended">1.5/VWE_Coilguns</li>
 		<li IfModActive="vanillaexpanded.vweq" IfModNotActive="CETeam.CombatExtended">1.5/VWE_Quickdraw</li>
+		<li IfModActive="oskarpotocki.vfe.medieval2">1.5/VFaE_Medieval_2</li>
 	</v1.5>
 </loadFolders>
