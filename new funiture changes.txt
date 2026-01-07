@@ -1,11 +1,9 @@
 Bins - remove
-Sitting cushion - either remove or make sure it has no work speed bonus
+Sitting cushion - remove
 School chair - remove
 Roulette table - remove
-Weapon rack - remove
-Lounger - make more useful? I guess it makes sense for cloudwatch on it. Add sunbathing recreation type?
-Industrial radio - reduce work speed in music radius, reduce power consumption
-Old computer - rename to "simple PC", remove learning?, improve recreation.
-Arcade machine - make cheaper than old computer, reduce recreation
-Longwave radio - reduce work speed in music radius, reduce power consumption, reduce recreation to 50%, remove plasteel from recipe
-Modern computer - rename to "advanced PC", remove learning?, remove research bonus (involve in research otherwise?)
+Weapon rack - remove 
+Industrial radio - reduce recreation, reduce power consumption
+Longwave radio - reduce recreation, reduce power consumption, remove plasteel from recipe
+Old computer - rename to "simple PC"
+Modern computer - rename to "advanced PC"

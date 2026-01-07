@@ -6,28 +6,15 @@
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="Bed_Simple" or
-		defName="Bed_StoneSlab"]</xpath>
+		defName="VFE_Bed_SimpleDouble"]</xpath>
 	</Operation>
 
-	<!-- Buildings_Royal.xml -->
+	<!-- Buildings_Modern.xml -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="Bed_Ergonomic" or
 		defName="Bed_DoubleErgonomic" or
-		defName="Table_Wardrobe"]</xpath>
-	</Operation>
-
-	<!-- Buildings_Modern.xml -->
-	<Operation Class="PatchOperationReplace">
-		<xpath>/Defs/ThingDef[defName="Seat_ModernChair"]/statBases/Comfort</xpath>
-		<value>
-			<Comfort>0.9</Comfort>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>/Defs/ThingDef[defName="Seat_ModernChair"]/statBases/Beauty</xpath>
-		<value>
-		</value>
+		defName="Seat_ModernChair"]</xpath>
 	</Operation>
 
 	<!-- Buildings_Misc.xml -->
@@ -37,13 +24,13 @@
 		<ComponentIndustrial>1</ComponentIndustrial>
 		</value>
 	</Operation>
-	<!--<Operation Class="PatchOperationRemove">
+	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="Misc_FileCabinet" or
 		defName="Shelf_WeaponRack" or
 		defName="Bin_Small" or
 		defName="Bin_Large"]</xpath>
-	</Operation>-->
+	</Operation><!--
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="Misc_FileCabinet" or
@@ -64,56 +51,72 @@
 		defName="Bin_Small" or
 		defName="Bin_Large"
 		]/researchPrerequisites</xpath>
-	</Operation>
+	</Operation>-->
 	
 	<!-- Buildings_Joy.xml -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
-		defName="Joy_Arcade" or
-		defName="Joy_InudstrialComputer" or
-		defName="Joy_ModernComputer" or
 		defName="Joy_RouletteTable"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Radio_Industrial"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+		<value>
+			<basePowerConsumption>20</basePowerConsumption>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Radio_Industrial"]/statBases/JoyGainFactor</xpath>
+		<value>
+			<JoyGainFactor>0.15</JoyGainFactor>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Radio_Spacer"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+		<value>
+			<basePowerConsumption>50</basePowerConsumption>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Radio_Spacer"]/statBases/JoyGainFactor</xpath>
+		<value>
+			<JoyGainFactor>0.3</JoyGainFactor>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="Radio_Spacer"]/costList/Plasteel</xpath>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Joy_InudstrialComputer"]/label</xpath>
+		<value>
+			<label>simple computer</label>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Joy_ModernComputer"]/label</xpath>
+		<value>
+			<label>advanced computer</label>
+		</value>
 	</Operation>
 	
 	<!-- Jobs_Joy.xml -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/JobDef[
-		defName="Play_Roulette" or
-		defName="Play_Arcade" or
-		defName="Play_ComputerIndustrial" or
-		defName="Play_ComputerModern"]</xpath>
+		defName="Play_Roulette"]</xpath>
 	</Operation>
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/JoyGiverDef[
-		defName="Play_Roulette" or
-		defName="Play_Arcade" or
-		defName="Play_ComputerIndustrial" or
-		defName="Play_ComputerModern"]</xpath>
-	</Operation>
-
-	<!-- Buildings_EndTableOperationght.xml -->
-	<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/ThingDef[defName="Table_LightEndTable"]</xpath>
+		defName="Play_Roulette"]</xpath>
 	</Operation>
 	
 	<!-- Buildings_Campfire.xml -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[defName="Stone_Campfire"]</xpath>
 	</Operation>
-	
-	<!-- Buildings_BasicTables.xml -->
-	<!--<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/ThingDef[defName="Table_Counter"]</xpath>
-	</Operation>-->
-	
-	<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/ThingDef[defName="Table_1x1c"]/researchPrerequisites</xpath>
-	</Operation>
 
 	<!-- Buildings_BasicSeats.xml -->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
-		defName="Seat_Bench" or
+		defName="Seat_Cushion" or
 		defName="Seat_SquareChair"]</xpath>
 	</Operation>
 
@@ -169,7 +172,7 @@
 		</match>
 	</Operation>
 
-	<!-- Bedroom_Furniture.xml -->
+	<!-- Bedroom_Furniture.xml --><!--
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="HospitalBed" or 
@@ -204,7 +207,7 @@
 			  </li>
 			</comps>
 		</value>
-	</Operation>
+	</Operation>-->
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName = "SimpleResearchBench" or
@@ -226,10 +229,6 @@
             /Defs/RoyalTitleDef[defName="Acolyte" or defName="Knight" or defName="Praetor" or defName="Baron" or defName="Count" or @Name="BaseEmpireTitleNPC"]/bedroomRequirements/li[@Class="RoomRequirement_ThingAnyOf"][disablingPrecepts/li="SlabBed_Preferred"]/things/li[
             text()="Bed_DoubleErgonomic"]
           </xpath>
-        </li>
-
-        <li Class="PatchOperationRemove">
-          <xpath>/Defs/RoyalTitleDef[defName="Knight" or defName="Praetor" or defName="Baron" or defName="Count" or @Name="BaseEmpireTitleNPC"]/bedroomRequirements/li[@Class="RoomRequirement_ThingAnyOf"][things/li="EndTable"]/things/li[text()="Table_LightEndTable"]</xpath>
         </li>
 
         <li Class="PatchOperationRemove">
@@ -288,14 +287,6 @@
                   ]
                 </xpath>
               </li>
-              <li Class="PatchOperationRemove">
-                <xpath>
-                  Defs/RoyalTitleDef[defName = "Duke" or  defName = "VFEE_Archcount" or defName = "Consul" or defName = "VFEE_Marquess" or defName = "VFEE_Archduke" or defName = "VFEE_Magister" or defName = "VFEE_Despot" or defName = "VFEE_HighStellarch"]/bedroomRequirements/li[@Class="RoomRequirement_ThingAnyOf"][things/li="EndTable"]/things
-                  /li[
-                  text()="Table_LightEndTable"
-                  ]
-                </xpath>
-              </li>
             </operations>
           </match>
         </li>
@@ -311,13 +302,6 @@
 		</mods>
 		<match Class="PatchOperationSequence">
 		<operations>
-			<li Class="PatchOperationRemove">
-				<xpath>/Defs/ThingDef[
-				defName="VFEM2_FurBed" or 
-				defName="VFEM2_DoubleFurBed"]/comps/li[@Class = "CompProperties_AffectedByFacilities"]/linkableFacilities/li[
-				text()="Table_Wardrobe" or 
-				text()="Table_LightEndTable"]</xpath>
-			</li>
 			<li Class="PatchOperationRemove">
 				<xpath>/Defs/ThingDef[
 				defName="VFEM2_FurBed" or 
@@ -352,20 +336,6 @@
 		<match Class="PatchOperationSequence">
 		<operations>
 			<li Class="PatchOperationRemove">
-				<xpath>Defs/Replace_Stuff_Compatibility.InterchangeableItems[defName="ReplaceStuffModCompat_VanillaExpandedFurniture"]/replaceLists/li[category="EndTables"]/items/li[
-				text()="Table_LightEndTable"
-				]</xpath>
-			</li>
-			<li Class="PatchOperationRemove">
-				<xpath>Defs/Replace_Stuff_Compatibility.InterchangeableItems[defName="ReplaceStuffModCompat_VanillaExpandedFurniture"]/replaceLists/li[category="Lights"]/items/li[
-				text()="Table_LightEndTable"
-				]</xpath>
-			</li>
-			<li Class="PatchOperationRemove">
-				<xpath>Defs/Replace_Stuff_Compatibility.InterchangeableItems[defName="ReplaceStuffModCompat_VanillaExpandedFurniture"]/replaceLists/li[category="Wardrobes"]
-				</xpath>
-			</li>
-			<li Class="PatchOperationRemove">
 				<xpath>Defs/Replace_Stuff_Compatibility.InterchangeableItems[defName="ReplaceStuffModCompat_VanillaExpandedFurniture"]/replaceLists/li[items/li="Campfire"]</xpath>
 			</li>
 		</operations>
@@ -395,15 +365,6 @@
 				defName = "BS_Giant_Bed_Ergonomic" or
 				defName = "BS_Giant_Bed_DoubleErgonomic"
 				]/researchPrerequisites</xpath>
-			</li>
-			<li Class="PatchOperationRemove">
-				<xpath>/Defs/ThingDef[
-				defName = "BS_Giant_Bed_Ergonomic" or
-				defName = "BS_Giant_Bed_DoubleErgonomic" or
-				defName = "BS_Giant_Bed_Kingsize"
-				]/comps/li[@Class = "CompProperties_AffectedByFacilities"]/linkableFacilities/li[
-				text()="Table_Wardrobe" or 
-				text()="Table_LightEndTable"]</xpath>
 			</li>
 		</operations>
 		</match>
