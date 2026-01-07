@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- Buildings_Tables.xml -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[
+		defName="Table_interactive_1x1c" or 
+		defName="Table_interactive_2x2c"]</xpath>
+		<value>
+			<stuffCategories Inherit="False">
+			  <li>Metallic</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Table_interactive_1x1c"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>20</costStuffCount>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Table_interactive_2x2c"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>50</costStuffCount>
+		</value>
+	</Operation>
+
+	<!-- Buildings_Seating.xml -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Seat_AdvChair"]/stuffCategories</xpath>
+		<value>
+			<stuffCategories Inherit="False">
+			  <li>Metallic</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Seat_AdvChair"]/statBases/Comfort</xpath>
+		<value>
+			<Comfort>1.0</Comfort>
+		</value>
+	</Operation>
+
+	<!-- Buildings_Joy.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="UltrascreenTV"]</xpath>
+	</Operation>
+
+	<!-- Buildings_Beds.xml -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[
+		defName="Bed_AdvBed" or 
+		defName="Bed_AdvDoubleBed" or
+		defName="Table_IlluminatedDresser"
+		]/stuffCategories</xpath>
+		<value>
+			<stuffCategories Inherit="False">
+			  <li>Metallic</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Table_IlluminatedEndTable"]</xpath>
+		<value>
+			<stuffCategories Inherit="False">
+			  <li>Metallic</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Bed_AdvBed"]/statBases/Mass</xpath>
+		<value>
+			<Mass>40</Mass>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Bed_AdvBed"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>30</costStuffCount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bed_AdvBed"]/costList</xpath>
+		<value>
+			<Plasteel>20</Plasteel>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Bed_AdvDoubleBed"]/statBases/Mass</xpath>
+		<value>
+			<Mass>60</Mass>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Bed_AdvDoubleBed"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>50</costStuffCount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bed_AdvDoubleBed"]/costList</xpath>
+		<value>
+			<Plasteel>40</Plasteel>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[
+		defName="Bed_AdvBed" or 
+		defName="Bed_AdvDoubleBed"
+		]/statBases/BedRestEffectiveness</xpath>
+		<value>
+			<BedRestEffectiveness>1.10</BedRestEffectiveness>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[
+		defName="Bed_AdvBed" or 
+		defName="Bed_AdvDoubleBed"
+		]/statBases/Comfort</xpath>
+		<value>
+			<Comfort>0.85</Comfort>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="Bed_AdvBed" or 
+		defName="Bed_AdvDoubleBed"
+		]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities/li[
+		text()="EndTable" or
+		text()="Dresser" or
+		text()="Table_RoyalDresser" or
+		text()="Table_RoyalEndTable" or
+		text()="Table_Wardrobe" or
+		text()="Table_LightEndTable"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Table_IlluminatedEndTable"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>30</costStuffCount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Table_IlluminatedEndTable"]/costList/Steel</xpath>
+		<value>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Table_IlluminatedDresser"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>50</costStuffCount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Table_IlluminatedDresser"]/costList/Steel</xpath>
+		<value>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="Table_IlluminatedEndTable" or 
+		defName="Table_IlluminatedDresser"
+		]/comps/li[@Class="CompProperties_Facility"]/statOffsets/BedRestEffectiveness</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[defName="SleepAccelerator"]</xpath>
+		<match Class="PatchOperationSequence">
+		<operations>
+<!-- 			<li Class="PatchOperationRemove">
+				<xpath>/Defs/HediffDef[defName="Bed_RefreshingSleep"]</xpath>
+			</li> -->
+			
+			<li Class="PatchOperationReplace">
+				<xpath>/Defs/ThingDef[
+				defName="Bed_AdvBed" or 
+				defName="Bed_AdvDoubleBed"
+				]/thingClass</xpath>
+				<value>
+					<thingClass>Building_Bed</thingClass>
+				</value>
+			</li>
+		</operations>
+		</match>
+	</Operation>
+
+	<!-- Buildings_Misc.xml -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[
+		defName="Light_SpacerLamp" or
+		defName="Spacer_OutdoorLamp"
+		]/researchPrerequisites</xpath>
+		<value>
+			<researchPrerequisites Inherit="False">
+				<li>SpacerElectronics</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Light_SpacerLamp"]/costList</xpath>
+		<value>
+			<costList>
+			  <Steel>20</Steel>
+			  <Plasteel>10</Plasteel>
+			  <ComponentIndustrial>2</ComponentIndustrial>
+			</costList>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Light_SpacerLamp"]/statBases/WorkToBuild</xpath>
+		<value>
+		    <WorkToBuild>6000</WorkToBuild>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Light_SpacerLamp"]/constructionSkillPrerequisite</xpath>
+		<value>
+		    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Spacer_OutdoorLamp"]/costList</xpath>
+		<value>
+			<costList>
+			  <Steel>20</Steel>
+			  <Plasteel>10</Plasteel>
+			  <ComponentIndustrial>3</ComponentIndustrial>
+			</costList>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Spacer_OutdoorLamp"]/statBases/WorkToBuild</xpath>
+		<value>
+		    <WorkToBuild>12000</WorkToBuild>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Spacer_OutdoorLamp"]/constructionSkillPrerequisite</xpath>
+		<value>
+		    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+		</value>
+	</Operation>
+
+<!-- JoyGiver_Patch.xml -->
+	<Operation Class="PatchOperationRemove">
+        <xpath>Defs/JoyGiverDef[defName="WatchTelevision"]/thingDefs/li[text()="UltrascreenTV"]
+        </xpath>
+    </Operation>
+
+<!-- MegascreenTelevision.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="MegascreenTelevision"]/researchPrerequisites</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="MegascreenTelevision"]/designationCategory</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="MegascreenTelevision"]/constructionSkillPrerequisite</xpath>
+	</Operation>
+
+<!-- Linkables_Patch.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[@Name = "BasicBedBase"]/comps/li[@Class = "CompProperties_AffectedByFacilities"]/linkableFacilities/li[
+		text()="Table_IlluminatedEndTable" or 
+		text()="Table_IlluminatedDresser"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="HospitalBed" or
+		defName="Bedroll" or
+		defName="BedrollDouble" or 
+		defName="Bed_Kingsize"
+		]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities/li[
+		text()="Table_IlluminatedEndTable" or
+		text()="Table_IlluminatedDresser"]</xpath>
+	</Operation>
+
+<!-- ResearchProjects.xml -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ResearchProjectDef[defName="SpacerFurniture"]/baseCost</xpath>
+		<value>
+			<baseCost>4000</baseCost>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ResearchProjectDef[defName="SpacerElectronics"]/baseCost</xpath>
+		<value>
+			<baseCost>5000</baseCost>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ResearchProjectDef[defName="MechaniteRestoration"]/baseCost</xpath>
+		<value>
+			<baseCost>6000</baseCost>
+		</value>
+	</Operation>
+	
+	
+	<!-- Replace Stuff Mod Compatibility compatability -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Replace Stuff Mod Compatibility</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/Replace_Stuff_Compatibility.InterchangeableItems[defName="ReplaceStuffModCompat_VanillaExpandedSpacer"]/replaceLists/li[
+				category="TVs"
+				]
+				</xpath>
+			</li>
+		</operations>
+		</match>
+	</Operation>
+
+</Patch>
