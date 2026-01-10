@@ -49,7 +49,6 @@
 		<li IfModActive="VanillaExpanded.vfemedical">1.6/VFE_Medical</li>
 		<li IfModActive="VanillaExpanded.vfepower">1.6/VFE_Power</li>
 		<li IfModActive="vanillaexpanded.vfeproduction">1.6/VFE_Production</li>
-		<li IfModActive="VanillaExpanded.vfespacer">1.6/VFE_Spacer</li>
 		<li IfModActive="vanillaexpanded.varme" IfModNotActive="CETeam.CombatExtended">1.6/VE_Armour</li>
 		<li IfModActive="VanillaExpanded.vcef">1.6/VE_Fishing</li>
 		<li IfModActive="vanillaexpanded.vwe" IfModNotActive="CETeam.CombatExtended">1.6/VWE</li>

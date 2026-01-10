@@ -2,12 +2,12 @@
 
 <Patch>
 
-	<!-- Achievements.xml -->
+	<!-- Achievements.xml --><!--
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/AchievementsExpanded.AchievementDef[
 		defName="Juggernaut" or
 		defName="sierra117"]</xpath>
-	</Operation>
+	</Operation>-->
 
 	<!-- ResearchProjects_Various.xml -->
 	<Operation Class="PatchOperationRemove">
@@ -228,10 +228,10 @@
 				defName="VAE_LeatherTanning"]</xpath>
 			</li>
 
-			<!-- Achievements.xml -->
+			<!-- Achievements.xml --><!--
 			<li Class="PatchOperationRemove">
 				<xpath>/Defs/AchievementsExpanded.AchievementDef[defName="leatherThatsKinky"]</xpath>
-			</li>
+			</li>-->
 
 			<!-- Armor_Medieval.xml -->
 			<li Class="PatchOperationRemove">

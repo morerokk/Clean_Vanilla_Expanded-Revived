@@ -380,9 +380,9 @@
 		defName="VWE_SpecializedFirearms"]		</xpath>
 	</Operation>
 
-	<!-- Achievements.xml -->
+	<!-- Achievements.xml --><!--
 	<Operation Class="PatchOperationRemove">
 		<xpath>Defs/AchievementsExpanded.AchievementDef[defName="poshRockLobber" or defName="gunsGallore"]</xpath>
-	</Operation>
+	</Operation>-->
 	
 </Patch>

@@ -6,7 +6,8 @@
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="Bed_Simple" or
-		defName="VFE_Bed_SimpleDouble"]</xpath>
+		defName="VFE_Bed_SimpleDouble" or
+		@Name="VFE_SimpleBedBase"]</xpath>
 	</Operation>
 
 	<!-- Buildings_Modern.xml -->
@@ -53,11 +54,26 @@
 		]/researchPrerequisites</xpath>
 	</Operation>-->
 	
-	<!-- Buildings_Joy.xml -->
+	<!-- Buildings_Joy.xml --><!--
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[
 		defName="Joy_RouletteTable"]</xpath>
+	</Operation>-->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[
+		defName="Joy_RouletteTable"
+		]/designationCategory</xpath>
+		<value>			
+			<designationCategory>
+			</designationCategory>
+		</value>
 	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="Joy_RouletteTable"
+		]/researchPrerequisites</xpath>
+	</Operation>	
+	
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName="Radio_Industrial"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
 		<value>
@@ -108,10 +124,10 @@
 		defName="Play_Roulette"]</xpath>
 	</Operation>
 	
-	<!-- Buildings_Campfire.xml -->
+	<!-- Buildings_Campfire.xml --><!--
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[defName="Stone_Campfire"]</xpath>
-	</Operation>
+	</Operation>-->
 
 	<!-- Buildings_BasicSeats.xml -->
 	<Operation Class="PatchOperationRemove">
@@ -119,27 +135,31 @@
 		defName="Seat_Cushion" or
 		defName="Seat_SquareChair"]</xpath>
 	</Operation>
+	
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="Seat_Bench"]/researchPrerequisites</xpath>
+	</Operation>
 
 
 	<!-- ThoughtDefs -->
 	
-	<!-- Thoughts_Situation_Special.xml -->
+	<!-- Thoughts_Situation_Special.xml --><!--
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThoughtDef[defName="Thought_EffectRadio"]/stages/li[baseMoodEffect="3"]/baseMoodEffect</xpath>
 		<value>
 		<baseMoodEffect>2</baseMoodEffect>
 		</value>
-	</Operation>	
+	</Operation>	-->
 	
 	
 	<!-- WorkGiverDefs -->
 	
-	<!-- WorkGiver_CampFire.xml.xml -->
+	<!-- WorkGiver_CampFire.xml.xml --><!--
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/WorkGiverDef[
 		defName="DoBillsCookStone_Campfire" or
 		defName="DoBillsHaulStone_Campfire"]</xpath>
-	</Operation>
+	</Operation>-->
 	
 
 	<!-- ResearchDefs -->
@@ -158,7 +178,7 @@
 
 	<!-- Patches -->
 	
-	<!-- Buildings_Campfire.xml -->
+	<!-- Buildings_Campfire.xml --><!--
 	<Operation Class="PatchOperationFindMod">
 		<mods>
 			<li>Vanilla Cooking Expanded - Stews</li>
@@ -170,7 +190,7 @@
 		defName="VCE_CookStewLavish"
 		]/recipeUsers/li[text()="Stone_Campfire"]</xpath>
 		</match>
-	</Operation>
+	</Operation>-->
 
 	<!-- Bedroom_Furniture.xml --><!--
 	<Operation Class="PatchOperationRemove">
@@ -218,85 +238,103 @@
 
 
   <!-- Royalty compatability -->
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Royalty</li>
-    </mods>
-    <match Class="PatchOperationSequence">
-      <operations>
-        <li Class="PatchOperationRemove">
-          <xpath>
-            /Defs/RoyalTitleDef[defName="Acolyte" or defName="Knight" or defName="Praetor" or defName="Baron" or defName="Count" or @Name="BaseEmpireTitleNPC"]/bedroomRequirements/li[@Class="RoomRequirement_ThingAnyOf"][disablingPrecepts/li="SlabBed_Preferred"]/things/li[
-            text()="Bed_DoubleErgonomic"]
-          </xpath>
-        </li>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+		  <li>Royalty</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+		  <operations>
+			<li Class="PatchOperationRemove">
+			  <xpath>
+				/Defs/RoyalTitleDef[defName="Acolyte" or defName="Knight" or defName="Praetor" or defName="Baron" or defName="Count" or @Name="BaseEmpireTitleNPC"]/bedroomRequirements/li[@Class="RoomRequirement_ThingAnyOf"][disablingPrecepts/li="SlabBed_Preferred"]/things/li[
+				text()="Bed_DoubleErgonomic"]
+			  </xpath>
+			</li>
+	<!--
+			<li Class="PatchOperationRemove">
+			  <xpath>/Defs/ThingDef[defName="Campfire"]/comps/li[@Class="CompProperties_MeditationFocus"]/offsets/li[@Class="FocusStrengthOffset_BuildingDefsLit"]/defs/li[text()="Stone_Campfire"]</xpath>
+			</li>-->
+		  </operations>
+		</match>
+	</Operation>
 
-        <li Class="PatchOperationRemove">
-          <xpath>/Defs/ThingDef[defName="Campfire"]/comps/li[@Class="CompProperties_MeditationFocus"]/offsets/li[@Class="FocusStrengthOffset_BuildingDefsLit"]/defs/li[text()="Stone_Campfire"]</xpath>
-        </li>
-      </operations>
-    </match>
-  </Operation>
+
+  <!-- Biotech.xml -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+		  <li>Biotech</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+		  <operations>
+			<li Class="PatchOperationRemove">
+			  <xpath>				Defs/ThingDef[defName="SchoolDesk"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities/li[text()="Seat_SquareChair"]</xpath>
+			</li>
+			<li Class="PatchOperationRemove">
+			  <xpath>Defs/ThingDef[defName="SchoolDesk"]/descriptionHyperlinks/ThingDef[text()="Seat_SquareChair"]</xpath>
+			</li>
+		  </operations>
+		</match>
+	</Operation>
 
 
-  <!-- Ideology compatability -->
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Ideology</li>
-    </mods>
-    <match Class="PatchOperationSequence">
-      <operations>
-        <li Class="PatchOperationRemove">
-          <xpath>/Defs/RitualObligationTargetFilterDef[defName="RitualSpotOrCampfireParty"]/thingDefs/li[text()="Stone_Campfire"]</xpath>
-        </li>
-        <li Class="PatchOperationRemove">
-          <xpath>/Defs/RitualOutcomeEffectDef[defName="CelebrationPartyDanceDrum"]/comps/li[@Class="RitualOutcomeComp_RitualTargetDefs"]/defs/li[text()="Stone_Campfire"]</xpath>
-        </li>
-        <li Class="PatchOperationRemove">
-          <xpath>/Defs/RitualBehaviorDef[defName="CelebrationPartyDanceDrum"]/stages/li[defaultDuty="PartyDance"]/failTriggers/li[onlyIfTargetIsOfDef="Stone_Campfire"]</xpath>
-        </li>
-        <li Class="PatchOperationRemove">
-          <xpath>/Defs/ThingDef[defName="Drum"]/placeWorkers/li[text()="VFurnitureE_I.PlaceWorker_LinkToStoneCampfire"]</xpath>
-        </li>
-        <li Class="PatchOperationRemove">
-          <xpath>/Defs/ThingDef[defName="Stone_DarklightCampfire"]/comps/li[@Class="CompProperties_MeditationFocus"]/offsets/li[@Class="FocusStrengthOffset_BuildingDefsLit"]/defs/li[text()="Stone_Campfire"]</xpath>
-        </li>
-      </operations>
-    </match>
-  </Operation>
+	<!-- Ideology compatability --><!--
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+		  <li>Ideology</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+		  <operations>
+			<li Class="PatchOperationRemove">
+			  <xpath>/Defs/RitualObligationTargetFilterDef[defName="RitualSpotOrCampfireParty"]/thingDefs/li[text()="Stone_Campfire"]</xpath>
+			</li>
+			<li Class="PatchOperationRemove">
+			  <xpath>/Defs/RitualOutcomeEffectDef[defName="CelebrationPartyDanceDrum"]/comps/li[@Class="RitualOutcomeComp_RitualTargetDefs"]/defs/li[text()="Stone_Campfire"]</xpath>
+			</li>
+			<li Class="PatchOperationRemove">
+			  <xpath>/Defs/RitualBehaviorDef[defName="CelebrationPartyDanceDrum"]/stages/li[defaultDuty="PartyDance"]/failTriggers/li[onlyIfTargetIsOfDef="Stone_Campfire"]</xpath>
+			</li>
+			<li Class="PatchOperationRemove">
+			  <xpath>/Defs/ThingDef[defName="Drum"]/placeWorkers/li[text()="VFurnitureE_I.PlaceWorker_LinkToStoneCampfire"]</xpath>
+			</li>
+			<li Class="PatchOperationRemove">
+			  <xpath>/Defs/ThingDef[defName="Stone_DarklightCampfire"]/comps/li[@Class="CompProperties_MeditationFocus"]/offsets/li[@Class="FocusStrengthOffset_BuildingDefsLit"]/defs/li[text()="Stone_Campfire"]</xpath>
+			</li>
+		  </operations>
+		</match>
+	</Operation>-->
   
 
-  <!-- VEF - Empire compatability -->
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Vanilla Factions Expanded - Empire</li>
-    </mods>
-    <match Class="PatchOperationSequence">
-      <operations>
-        <li Class="PatchOperationFindMod">
-          <mods>
-            <li>Vanilla Furniture Expanded</li>
-          </mods>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationRemove">
-                <xpath>
-                  Defs/RoyalTitleDef[defName = "Duke" or  defName = "VFEE_Archcount" or defName = "Consul" or defName = "VFEE_Marquess" or defName = "VFEE_Archduke" or defName = "VFEE_Magister" or defName = "VFEE_Despot" or defName = "VFEE_HighStellarch"]/bedroomRequirements/li[@Class="RoomRequirement_ThingAnyOf"][disablingPrecepts/li="SlabBed_Preferred"]/things
-                  /li[
-                  text()="Bed_DoubleErgonomic"
-                  ]
-                </xpath>
-              </li>
-            </operations>
-          </match>
-        </li>
-      </operations>
-    </match>
-  </Operation>
+	<!-- VEF - Empire compatability -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+		  <li>Vanilla Factions Expanded - Empire</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+		  <operations>
+			<li Class="PatchOperationFindMod">
+			  <mods>
+				<li>Vanilla Furniture Expanded</li>
+			  </mods>
+			  <match Class="PatchOperationSequence">
+				<operations>
+				  <li Class="PatchOperationRemove">
+					<xpath>
+					  Defs/RoyalTitleDef[defName = "Duke" or  defName = "VFEE_Archcount" or defName = "Consul" or defName = "VFEE_Marquess" or defName = "VFEE_Archduke" or defName = "VFEE_Magister" or defName = "VFEE_Despot" or defName = "VFEE_HighStellarch"]/bedroomRequirements/li[@Class="RoomRequirement_ThingAnyOf"][disablingPrecepts/li="SlabBed_Preferred"]/things
+					  /li[
+					  text()="Bed_DoubleErgonomic"
+					  ]
+					</xpath>
+				  </li>
+				</operations>
+			  </match>
+			</li>
+		  </operations>
+		</match>
+	</Operation>
 	
 	
 	<!-- Vanilla Factions Expanded - Medieval 2 compatability -->
-  <Operation Class="PatchOperationFindMod">
+    <Operation Class="PatchOperationFindMod">
 		<mods>
 			<li>Vanilla Factions Expanded - Medieval 2</li>
 		</mods>
@@ -328,7 +366,7 @@
 	</Operation>-->
 
 
-  <!-- Replace Stuff Compatibility -->
+	<!-- Replace Stuff Compatibility -->
 	<Operation Class="PatchOperationFindMod">
 		<mods>
 			<li>Replace Stuff Mod Compatibility</li>
@@ -368,19 +406,6 @@
 			</li>
 		</operations>
 		</match>
-	</Operation>
-	
-	
-	<!-- Remove the ExFurniture building category -->	
-	<Operation Class="PatchOperationReplace">
-		<xpath>/Defs/ThingDef/designationCategory[text()="AOMorefurniture"]</xpath>
-		<value>
-			<designationCategory>Furniture</designationCategory>
-		</value>
-	</Operation>
-	
-	<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/DesignationCategoryDef[defName="AOMorefurniture"]</xpath>
 	</Operation>
 	
 </Patch>
