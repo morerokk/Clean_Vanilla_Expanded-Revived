@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- Buildings_AdvancedPower.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="VFE_AdvancedWindTurbine" or
+		defName="VFE_AdvancedSolarGenerator" or
+		defName="VFE_AdvancedWatermillGenerator" or
+		defName="VPE_AdvancedGeothermalGenerator"]</xpath>
+	</Operation>
+	
+	<!-- Buildings_Batteries.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="VFE_LargeBattery" or 
+		defName="VFE_SmallBattery" or
+		defName="VFE_LargeAdvancedBattery"]</xpath>
+	</Operation>
+
+	<!-- Buildings_Power.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="VFE_PortableWoodFiredGenerator" or
+		defName="VFE_IndustrialWoodFiredGenerator" or
+		defName="VFE_IndustrialChemfuelPoweredGenerator"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VFE_PortableChemfuelPoweredGenerator"]/comps/li[@Class="CompProperties_Refuelable"]/fuelCapacity</xpath>
+		<value>
+			<fuelCapacity>10.0</fuelCapacity>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VFE_PortableChemfuelPoweredGenerator"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+		<value>
+			<basePowerConsumption>-300</basePowerConsumption>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VFE_TidalGenerator"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+		<value>
+			<basePowerConsumption>-1600</basePowerConsumption>
+		</value>
+	</Operation>
+
+	<!-- Buildings_Special.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="VFE_SmallVanometricPowerCell" or 
+		defName="VFE_LargeVanometricPowerCell"]</xpath>
+	</Operation>
+
+	<!-- Buildings_Nuclear.xml -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Dubs Rimatomics</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Niilo's QoL</li>
+					</mods>
+					<nomatch Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationRemove">
+								<xpath>/Defs/ThingDef[defName="VPE_NuclearGenerator"]</xpath>
+							</li>
+							
+							<li Class="PatchOperationRemove">
+								<xpath>/Defs/ResearchProjectDef[defName="VFE_NuclearPower"]</xpath>
+							</li>
+						</operations>
+					</nomatch>
+				</li>
+			</operations>
+		</match>
+		<nomatch Class="PatchOperationReplace">
+			<xpath>/Defs/ResearchProjectDef[defName="VFE_NuclearPower"]/prerequisites</xpath>
+			<value>
+				<prerequisites>
+					<li>MultiAnalyzer</li>
+				</prerequisites>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- ResearchProjects_2_Electricity.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ResearchProjectDef[
+		defName="VFE_IndustrialGenerators"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ResearchProjectDef[defName="VFE_AdvancedPowerSources"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ResearchProjectDef[defName="VFE_AdvancedBatteries"]/prerequisites</xpath>
+		<value>
+			<li>MultiAnalyzer</li>
+		</value>
+	</Operation>
+	
+	
+	<!-- Replace Stuff Mod Compatibility compatability -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Replace Stuff Mod Compatibility</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/Replace_Stuff_Compatibility.InterchangeableItems[defName="ReplaceStuffModCompat_VanillaExpandedPower"]/replaceLists/li[
+				category="PoweredGenerators" or
+				category="SolarGenerators"
+				]
+				</xpath>
+			</li>
+		</operations>
+		</match>
+	</Operation>
+
+	<!-- Removes leftover references to the things removed above. These only match when the referencing mod is installed, hence success=Always. -->
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/StyleCategoryDef/thingDefStyles/li[thingDef="VFE_AdvancedWindTurbine" or thingDef="VFE_AdvancedSolarGenerator" or thingDef="VFE_AdvancedWatermillGenerator" or thingDef="VPE_AdvancedGeothermalGenerator" or thingDef="VFE_LargeBattery" or thingDef="VFE_SmallBattery" or thingDef="VFE_LargeAdvancedBattery" or thingDef="VFE_PortableWoodFiredGenerator" or thingDef="VFE_IndustrialWoodFiredGenerator" or thingDef="VFE_IndustrialChemfuelPoweredGenerator" or thingDef="VFE_SmallVanometricPowerCell" or thingDef="VFE_LargeVanometricPowerCell"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/WorldObjectDef/modExtensions/li/ConstructionOptions/li[BuildingDef="VFE_AdvancedWindTurbine" or BuildingDef="VFE_AdvancedSolarGenerator" or BuildingDef="VFE_AdvancedWatermillGenerator" or BuildingDef="VPE_AdvancedGeothermalGenerator" or BuildingDef="VFE_LargeBattery" or BuildingDef="VFE_SmallBattery" or BuildingDef="VFE_LargeAdvancedBattery" or BuildingDef="VFE_PortableWoodFiredGenerator" or BuildingDef="VFE_IndustrialWoodFiredGenerator" or BuildingDef="VFE_IndustrialChemfuelPoweredGenerator" or BuildingDef="VFE_SmallVanometricPowerCell" or BuildingDef="VFE_LargeVanometricPowerCell"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef/researchPrerequisites/li[text()="VFE_IndustrialGenerators" or text()="VFE_AdvancedPowerSources"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/AlphaPrefabs.PrefabDef/researchPrerequisites/li[text()="VFE_IndustrialGenerators" or text()="VFE_AdvancedPowerSources"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/Replace_Stuff.InterchangeableItems/replaceLists/li/items/li[text()="VFE_AdvancedWindTurbine" or text()="VFE_AdvancedSolarGenerator" or text()="VFE_AdvancedWatermillGenerator" or text()="VPE_AdvancedGeothermalGenerator" or text()="VFE_LargeBattery" or text()="VFE_SmallBattery" or text()="VFE_LargeAdvancedBattery" or text()="VFE_PortableWoodFiredGenerator" or text()="VFE_IndustrialWoodFiredGenerator" or text()="VFE_IndustrialChemfuelPoweredGenerator" or text()="VFE_SmallVanometricPowerCell" or text()="VFE_LargeVanometricPowerCell"]</xpath>
+	</Operation>
+
+</Patch>

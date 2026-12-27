@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- These patches are not loaded if The Generic Ammo Experience for Combat Extended is installed. The weapons that are removed here, are no longer bloat with TGAE installed. -->
+
+	<!-- RangedIndustrialExpanded.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_HandCannon" or defName="VWE_Bullet_HandCannon" or defName="VWE_CombatHandgun" or defName="VWE_Bullet_CombatHandgun" or defName="VWE_SawedOffShotgun" or defName="VWE_Bullet_SawedOffShotgun" or defName="VWE_Gun_SemiAutomaticRifle" or defName="VWE_Bullet_SemiAutomaticRifle" or defName="VWE_Gun_LightSMG" or defName="VWE_Bullet_LightSMG" or defName="VWE_Gun_SMG" or defName="VWE_Bullet_SMG" or defName="VWE_Gun_ServiceRifle" or defName="VWE_Bullet_ServiceRifle" or defName="VWE_Gun_BattleRifle" or defName="VWE_Bullet_BattleRifle" or defName="VWE_Gun_Carbine" or defName="VWE_Bullet_Carbine" or defName="VWE_Gun_MarksmanRifle" or defName="Bullet_MarksmanRifle"]</xpath>
+	</Operation>
+
+	<!-- Odyssey unique versions, which inherit from the guns removed above -->
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_HandCannon_Unique" or defName="VWE_Gun_CombatHandgun_Unique" or defName="VWE_Gun_SawedOffShotgun_Unique" or defName="VWE_Gun_SemiAutomaticRifle_Unique" or defName="VWE_Gun_LightSMG_Unique" or defName="VWE_Gun_SMG_Unique" or defName="VWE_Gun_ServiceRifle_Unique" or defName="VWE_Gun_BattleRifle_Unique" or defName="VWE_Gun_Carbine_Unique" or defName="VWE_Gun_MarksmanRifle_Unique"]</xpath>
+	</Operation>
+
+	<!-- Removes leftover references to the things removed above. These only match when the referencing mod is installed, hence success=Always. -->
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/StyleCategoryDef/thingDefStyles/li[thingDef="VWE_Gun_HandCannon" or thingDef="VWE_CombatHandgun" or thingDef="VWE_SawedOffShotgun" or thingDef="VWE_Gun_SemiAutomaticRifle" or thingDef="VWE_Gun_LightSMG" or thingDef="VWE_Gun_SMG" or thingDef="VWE_Gun_ServiceRifle" or thingDef="VWE_Gun_BattleRifle" or thingDef="VWE_Gun_Carbine" or thingDef="VWE_Gun_MarksmanRifle" or thingDef="VWE_Gun_HandCannon_Unique" or thingDef="VWE_Gun_CombatHandgun_Unique" or thingDef="VWE_Gun_SawedOffShotgun_Unique" or thingDef="VWE_Gun_SemiAutomaticRifle_Unique" or thingDef="VWE_Gun_LightSMG_Unique" or thingDef="VWE_Gun_SMG_Unique" or thingDef="VWE_Gun_ServiceRifle_Unique" or thingDef="VWE_Gun_BattleRifle_Unique" or thingDef="VWE_Gun_Carbine_Unique" or thingDef="VWE_Gun_MarksmanRifle_Unique"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/WeaponTraitDef//li[key="VWE_Gun_HandCannon_Unique" or key="VWE_Gun_CombatHandgun_Unique" or key="VWE_Gun_SawedOffShotgun_Unique" or key="VWE_Gun_SemiAutomaticRifle_Unique" or key="VWE_Gun_LightSMG_Unique" or key="VWE_Gun_SMG_Unique" or key="VWE_Gun_ServiceRifle_Unique" or key="VWE_Gun_BattleRifle_Unique" or key="VWE_Gun_Carbine_Unique" or key="VWE_Gun_MarksmanRifle_Unique"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/ThingSetMakerDef//thingDefs/li[text()="VWE_Gun_HandCannon" or text()="VWE_CombatHandgun" or text()="VWE_SawedOffShotgun" or text()="VWE_Gun_SemiAutomaticRifle" or text()="VWE_Gun_LightSMG" or text()="VWE_Gun_SMG" or text()="VWE_Gun_ServiceRifle" or text()="VWE_Gun_BattleRifle" or text()="VWE_Gun_Carbine" or text()="VWE_Gun_MarksmanRifle" or text()="VWE_Gun_HandCannon_Unique" or text()="VWE_Gun_CombatHandgun_Unique" or text()="VWE_Gun_SawedOffShotgun_Unique" or text()="VWE_Gun_SemiAutomaticRifle_Unique" or text()="VWE_Gun_LightSMG_Unique" or text()="VWE_Gun_SMG_Unique" or text()="VWE_Gun_ServiceRifle_Unique" or text()="VWE_Gun_BattleRifle_Unique" or text()="VWE_Gun_Carbine_Unique" or text()="VWE_Gun_MarksmanRifle_Unique"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/AchievementsExpanded.AchievementDef[tracker[def="VWE_Gun_HandCannon" or def="VWE_CombatHandgun" or def="VWE_SawedOffShotgun" or def="VWE_Gun_SemiAutomaticRifle" or def="VWE_Gun_LightSMG" or def="VWE_Gun_SMG" or def="VWE_Gun_ServiceRifle" or def="VWE_Gun_BattleRifle" or def="VWE_Gun_Carbine" or def="VWE_Gun_MarksmanRifle" or def="VWE_Gun_HandCannon_Unique" or def="VWE_Gun_CombatHandgun_Unique" or def="VWE_Gun_SawedOffShotgun_Unique" or def="VWE_Gun_SemiAutomaticRifle_Unique" or def="VWE_Gun_LightSMG_Unique" or def="VWE_Gun_SMG_Unique" or def="VWE_Gun_ServiceRifle_Unique" or def="VWE_Gun_BattleRifle_Unique" or def="VWE_Gun_Carbine_Unique" or def="VWE_Gun_MarksmanRifle_Unique"]]</xpath>
+	</Operation>
+
+</Patch>

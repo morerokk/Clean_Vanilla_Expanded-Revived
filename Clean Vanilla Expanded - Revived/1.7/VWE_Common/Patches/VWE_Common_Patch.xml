@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- Everything in this file is safe with and without Combat Extended, this only covers removals, crafting skill and research. Combat stats are in the VWE folder, which is not loaded with CE. -->
+
+	<!-- MeleeMedieval.xml, MeleeNeolithic.xml, MeleeIndustrial.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VWE_MeleeWeapon_Hammer" or defName="VWE_MeleeWeapon_BattleAxe" or defName="VWE_MeleeWeapon_Halberd" or defName="VWE_MeleeWeapon_Axe" or defName="VWE_MeleeWeapon_Shovel" or defName="VWE_MeleeWeapon_Baton" or defName="VWE_MeleeWeapon_CombatKnife"]</xpath>
+	</Operation>
+
+	<!-- RangedMedieval.xml, RangedNeolithic.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VWE_Throwing_Knives" or defName="VWE_Throwing_Rocks" or defName="VWE_FlyingBlade" or defName="VWE_Rock"]</xpath>
+	</Operation>
+
+	<!-- Recipes for the thrown weapons. The last two are added by Combat Extended. -->
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/RecipeDef[defName="VWE_MakeThrowingRocks" or defName="MakeThrowingRocks" or defName="MakeVWEThrowingKnives"]</xpath>
+	</Operation>
+
+	<!-- RangedSpacer.xml -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_ChargePistol" or defName="VWE_Gun_ChargeShotgun" or defName="VWE_Gun_ChargeSMG"]/recipeMaker/skillRequirements</xpath>
+		<value>
+			<skillRequirements>
+				<Crafting>7</Crafting>
+			</skillRequirements>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_ChargeLMG" or defName="VWE_Gun_ChargeSniperRifle" or defName="VWE_Gun_ChargeMinigun"]/recipeMaker/skillRequirements</xpath>
+		<value>
+			<skillRequirements>
+				<Crafting>8</Crafting>
+			</skillRequirements>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_ChargeMinigun"]/recipeMaker/researchPrerequisite</xpath>
+		<value>
+			<researchPrerequisite Inherit="False"/>
+			<researchPrerequisites Inherit="False">
+				<li>ChargedShot</li>
+				<li>MultibarrelWeapons</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_AntiMaterialRifle"]/recipeMaker/skillRequirements</xpath>
+		<value>
+			<skillRequirements>
+				<Crafting>7</Crafting>
+			</skillRequirements>
+		</value>
+	</Operation>
+
+	<!-- Grenades -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Weapons Expanded - Grenades</li>
+		</mods>
+		<nomatch Class="PatchOperationRemove">
+			<xpath>/Defs/ThingDef[defName="VWE_FlashGrenade" or defName="VWE_Projectile_FlashGrenade"]</xpath>
+		</nomatch>
+	</Operation>
+
+	<!-- Removes leftover references to the things removed above. These only match when the referencing mod is installed, hence success=Always. The light SMG is included because it is always gone: The Generic Ammo Experience removes it too, but leaves references behind. -->
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/StyleCategoryDef/thingDefStyles/li[thingDef="VWE_MeleeWeapon_Hammer" or thingDef="VWE_MeleeWeapon_BattleAxe" or thingDef="VWE_MeleeWeapon_Halberd" or thingDef="VWE_MeleeWeapon_Axe" or thingDef="VWE_MeleeWeapon_Shovel" or thingDef="VWE_MeleeWeapon_Baton" or thingDef="VWE_MeleeWeapon_CombatKnife" or thingDef="VWE_Throwing_Knives" or thingDef="VWE_Throwing_Rocks" or thingDef="VWE_Gun_LightSMG"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/StatDef/parts/li/thingDefs/li[text()="VWE_MeleeWeapon_Hammer" or text()="VWE_MeleeWeapon_BattleAxe" or text()="VWE_MeleeWeapon_Halberd" or text()="VWE_MeleeWeapon_Axe" or text()="VWE_MeleeWeapon_Shovel" or text()="VWE_MeleeWeapon_Baton" or text()="VWE_MeleeWeapon_CombatKnife"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/ThingSetMakerDef//thingDefs/li[text()="VWE_MeleeWeapon_Hammer" or text()="VWE_MeleeWeapon_BattleAxe" or text()="VWE_MeleeWeapon_Halberd" or text()="VWE_MeleeWeapon_Axe" or text()="VWE_MeleeWeapon_Shovel" or text()="VWE_MeleeWeapon_Baton" or text()="VWE_MeleeWeapon_CombatKnife" or text()="VWE_Throwing_Knives" or text()="VWE_Throwing_Rocks" or text()="VWE_Gun_LightSMG"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/AchievementsExpanded.AchievementDef[tracker[def="VWE_MeleeWeapon_Hammer" or def="VWE_MeleeWeapon_BattleAxe" or def="VWE_MeleeWeapon_Halberd" or def="VWE_MeleeWeapon_Axe" or def="VWE_MeleeWeapon_Shovel" or def="VWE_MeleeWeapon_Baton" or def="VWE_MeleeWeapon_CombatKnife" or def="VWE_Throwing_Knives" or def="VWE_Throwing_Rocks" or def="VWE_Gun_LightSMG"]]</xpath>
+	</Operation>
+
+</Patch>

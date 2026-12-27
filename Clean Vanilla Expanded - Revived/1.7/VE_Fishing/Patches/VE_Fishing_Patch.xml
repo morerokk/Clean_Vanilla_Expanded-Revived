@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- FishDefs.xml -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Odyssey</li>
+		</mods>
+		<nomatch Class="PatchOperationRemove">
+			<xpath>/Defs/VCE_Fishing.FishDef[
+					defName="VCEF_AnchovyFish" or 
+					defName="VCEF_AngelfishFish" or 
+					defName="VCEF_AnglerfishFish" or 
+					defName="VCEF_ClownfishFish" or 
+					defName="VCEF_EelFish" or 
+					defName="VCEF_GoldfishFish" or 
+					defName="VCEF_HaddockFish" or 
+					defName="VCEF_HalibutFish" or 
+					defName="VCEF_HerringFish" or 
+					defName="VCEF_KoiFish" or 
+					defName="VCEF_MackerelFish" or 
+					defName="VCEF_MinnowFish" or 
+					defName="VCEF_PerchFish" or 
+					defName="VCEF_SpratFish" or 
+					defName="VCEF_SwordfishFish" or 
+					defName="VCEF_TroutFish"]
+			</xpath>
+		</nomatch>
+	</Operation>
+	
+	<!-- BiomesPatch.xml -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Odyssey</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/saltwater_Common/VCEF_RawAnchovy
+					</xpath>
+				</li>
+	
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/freshwater_Common/VCEF_RawAngelfish
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/saltwater_Common/VCEF_RawAnglerfish
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/saltwater_Common/VCEF_RawClownfish
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/saltwater_Common/VCEF_RawEel
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/freshwater_Common/VCEF_RawGoldfish
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/saltwater_Common/VCEF_RawHaddock
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/saltwater_Uncommon/VCEF_RawHalibut
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/freshwater_Common/VCEF_RawHerring
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/freshwater_Common/VCEF_RawKoi
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/freshwater_Common/VCEF_RawMinnow
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/freshwater_Common/VCEF_RawPerch
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/saltwater_Common/VCEF_RawSprat
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/saltwater_Uncommon/VCEF_RawSwordfish
+					</xpath>
+				</li>
+				
+				<li Class="PatchOperationRemove">
+					<xpath>/Defs/BiomeDef[defName="BorealForest" or defName="Tundra" or defName="ColdBog" or defName="IceSheet" or defName="SeaIce" or defName="GlacialPlain" or defName="AridShrubland" or defName="Desert" or defName="ExtremeDesert" or defName="TropicalRainforest" or defName="TropicalSwamp" or defName="Glowforest" or defName="Grasslands" or defName="LavaField" or defName="TemperateForest" or defName="TemperateSwamp"]/fishTypes/freshwater_Common/VCEF_RawTrout
+					</xpath>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+	
+	
+	
+	<!-- ItemsResource_Fish.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+				defName="VCEF_RawAnchovy" or 
+				defName="VCEF_RawAngelfish" or 
+				defName="VCEF_RawAnglerfish" or 
+				defName="VCEF_RawClownfish" or 
+				defName="VCEF_RawEel" or 
+				defName="VCEF_RawGoldfish" or 
+				defName="VCEF_RawHaddock" or 
+				defName="VCEF_RawHalibut" or 
+				defName="VCEF_RawHerring" or 
+				defName="VCEF_RawKoi" or 
+				defName="VCEF_RawMackerel" or 
+				defName="VCEF_RawMinnow" or 
+				defName="VCEF_RawPerch" or 
+				defName="VCEF_RawSprat" or 
+				defName="VCEF_RawSwordfish" or 
+				defName="VCEF_RawTrout"]
+		</xpath>
+	</Operation>
+
+</Patch>

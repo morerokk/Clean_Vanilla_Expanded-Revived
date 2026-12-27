@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- Vanilla combat numbers. NOT loaded with Combat Extended, which sets these itself. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_SmokeGrenade"]/statBases/WorkToMake</xpath>
+		<value>
+			<WorkToMake>12000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VWE_SmokeGrenade"]/recipeMaker/researchPrerequisite</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="VWE_SmokeGrenade"]/recipeMaker</xpath>
+		<value>
+			<recipeUsers>
+				<li>TableMachining</li>
+			</recipeUsers>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_SmokeGrenade"]/costList</xpath>
+		<value>
+			<costList>
+				<Chemfuel>80</Chemfuel>
+				<Steel>10</Steel>
+			</costList>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_RocketLauncher"]/statBases/WorkToMake</xpath>
+		<value>
+			<WorkToMake>20000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Arrow_Bolt"]/projectile/armorPenetrationBase</xpath>
+		<value>
+			<armorPenetrationBase>0.3</armorPenetrationBase>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Bullet_ChargeLMG"]/projectile/damageAmountBase</xpath>
+		<value>
+			<damageAmountBase>15</damageAmountBase>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Bullet_ChargeSMG"]/projectile/damageAmountBase</xpath>
+		<value>
+			<damageAmountBase>12</damageAmountBase>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Bullet_ChargePistol"]/projectile/damageAmountBase</xpath>
+		<value>
+			<damageAmountBase>12</damageAmountBase>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Bullet_ChargeMinigun"]/projectile/damageAmountBase</xpath>
+		<value>
+			<damageAmountBase>12</damageAmountBase>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_Flamethrower"]/costList/Chemfuel</xpath>
+		<value>
+			<Chemfuel>40</Chemfuel>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Bullet_AntiMaterialRifle"]/projectile/armorPenetrationBase</xpath>
+		<value>
+			<armorPenetrationBase>0.70</armorPenetrationBase>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="Bullet_AntiMaterialRifle"]/projectile/damageAmountBase</xpath>
+		<value>
+			<damageAmountBase>30</damageAmountBase>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_AntiMaterialRifle"]/costList/ComponentIndustrial</xpath>
+		<value>
+			<ComponentIndustrial>10</ComponentIndustrial>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_AntiMaterialRifle"]/equippedStatOffsets</xpath>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ResearchProjectDef[defName="VWE_HeavyWeapons"]/prerequisites</xpath>
+		<value>
+			<prerequisites>
+				<li>PrecisionRifling</li>
+			</prerequisites>
+		</value>
+	</Operation>
+
+</Patch>

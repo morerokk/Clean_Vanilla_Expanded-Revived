@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- Buildings_Misc.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[
+		defName="VFE_Scarecrow"]</xpath>
+	</Operation>
+	
+	
+	<!-- Buildings_Growers_Tilable.xml -->
+	<Operation Class="PatchOperationRemove">
+		<!--defName="VFE_PlanterBox_Tilable" or-->
+		<xpath>/Defs/ThingDef[
+		defName="VFE_Hydroponics_Tilable" or
+		defName="VFE_Ecosystem_Tilable"]</xpath>
+	</Operation>
+	
+	
+	<!-- Buildings_Growers.xml -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VFE_PlanterBox"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>80</costStuffCount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VFE_PlanterBox"]/fertility</xpath>
+		<value>
+			<fertility>0.70</fertility>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VFE_PlanterBox"]/statBases/Cleanliness</xpath>
+		<value>
+			<Cleanliness>-8</Cleanliness>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VFE_Ecosystem"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+		<value>
+			<basePowerConsumption>400</basePowerConsumption>
+		</value>
+	</Operation>
+	
+	
+	<!-- ResearchProjects_VFE.xml -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ResearchProjectDef[defName="VFE_Res_FarmingTechniques"]</xpath>
+	</Operation>
+	
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ResearchProjectDef[defName="VFE_Res_AdvancedHydroponics"]/baseCost</xpath>
+		<value>
+			<baseCost>4000</baseCost>
+		</value>
+	</Operation>
+	
+	<!-- Dubs Bad Hygiene compatability -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Dubs Bad Hygiene</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Niilo's QoL</li>
+					</mods>
+					<nomatch Class="PatchOperationSequence">
+						<operations>
+							<!-- Buildings_Misc.xml -->
+							<li Class="PatchOperationRemove">
+								<xpath>/Defs/ThingDef[defName="VFE_Sprinkler"]</xpath>
+							</li>
+
+							<!-- ResearchProjects_VFE.xml -->
+							<li Class="PatchOperationRemove">
+								<xpath>/Defs/ResearchProjectDef[defName="VFE_Res_Sprinkler"]</xpath>
+							</li>
+
+							<!-- Removes leftover references to the things removed above. These only match when the referencing mod is installed, hence success=Always. -->
+							<li Class="PatchOperationRemove">
+								<success>Always</success>
+								<xpath>/Defs/AlphaPrefabs.PrefabDef/researchPrerequisites/li[text()="VFE_Res_Sprinkler"]</xpath>
+							</li>
+
+							<!-- Motes.xml -->
+							<li Class="PatchOperationRemove">
+								<xpath>/Defs/ThingDef[defName="VFEF_Mote_SprinklerWater"]</xpath>
+							</li>
+						</operations>
+					</nomatch>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Removes leftover references to the things removed above. These only match when the referencing mod is installed, hence success=Always. -->
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/StyleCategoryDef/thingDefStyles/li[thingDef="VFE_Scarecrow" or thingDef="VFE_Hydroponics_Tilable" or thingDef="VFE_Ecosystem_Tilable"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/AlphaPrefabs.PrefabDef/researchPrerequisites/li[text()="VFE_Res_FarmingTechniques"]</xpath>
+	</Operation>
+
+</Patch>

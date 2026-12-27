@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+	
+	<!-- Large production benches toggle -->
+	<Operation Class="XmlExtensions.OptionalPatch">
+		<modId>SamBucher.CleanVE2</modId>
+		<key>bigBenchToggle</key>
+		<defaultValue>true</defaultValue>
+		<caseTrue>
+		
+			<Operation Class="PatchOperationFindMod">
+				<mods>
+					<li>Vanilla Furniture Expanded - Production</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+					
+						<li Class="XmlExtensions.PatchOperationSafeRemove">
+							<xpath>/Defs/ThingDef[
+				defName="VFE_TableMachiningLarge" or
+				defName="VFE_TableSmithyLarge" or
+				defName="VFE_TableStoveLarge" or
+				defName="VFE_TableTailorLarge"]/designationCategory							</xpath>
+						</li>
+						<li Class="XmlExtensions.PatchOperationSafeRemove">
+							<xpath>/Defs/ThingDef[
+				defName="VFE_TableMachiningLarge" or
+				defName="VFE_TableSmithyLarge" or
+				defName="VFE_TableStoveLarge" or
+				defName="VFE_TableTailorLarge"]/researchPrerequisites							</xpath>
+						</li>
+		
+						<!-- Connections.xml -->
+						<li Class="XmlExtensions.PatchOperationSafeRemove">
+							<xpath>/Defs/WorkGiverDef[defName="DoBillsMakeApparel"]/fixedBillGiverDefs/li[text()="VFE_TableTailorLarge"]</xpath>
+						</li>
+						<li Class="XmlExtensions.PatchOperationSafeRemove">
+							<xpath>/Defs/WorkGiverDef[defName="DoBillsCook"]/fixedBillGiverDefs/li[text()="VFE_TableStoveLarge"]</xpath>
+						</li>
+						<li Class="XmlExtensions.PatchOperationSafeRemove">
+							<xpath>/Defs/WorkGiverDef[defName="DoBillsMakeWeapons"]/fixedBillGiverDefs/li[text()="VFE_TableSmithyLarge"]</xpath>
+						</li>
+						<li Class="XmlExtensions.PatchOperationSafeRemove">
+							<xpath>/Defs/WorkGiverDef[defName="DoBillsMachiningTable"]/fixedBillGiverDefs/li[text()="VFE_TableMachiningLarge"]</xpath>
+						</li>
+
+						<!-- ResearchProjects_Various.xml -->
+						<li Class="XmlExtensions.PatchOperationSafeRemove">
+							<xpath>/Defs/ResearchProjectDef[defName="VFE_Manufacturing"]</xpath>
+						</li>
+			
+						<!-- Removes leftover references to the things removed above. These only match when the referencing mod is installed, hence success=Always. -->
+						<li Class="PatchOperationRemove">
+							<success>Always</success>
+							<xpath>/Defs/AlphaPrefabs.PrefabDef/researchPrerequisites/li[text()="VFE_Manufacturing"]</xpath>
+						</li>
+
+						<!-- Replace Stuff Mod Compatibility compatability -->
+						<li Class="PatchOperationFindMod">
+							<mods>
+								<li>Replace Stuff Mod Compatibility</li>
+							</mods>
+							<match Class="PatchOperationSequence">
+								<operations>
+									<li Class="PatchOperationRemove">
+										<xpath>Defs/Replace_Stuff_Compatibility.InterchangeableItems[defName="ReplaceStuffModCompat_VanillaFurnitureProduction"]/replaceLists/li[
+							category="Smithys" or
+							category="MachiningTables" or
+							category="Stoves" or
+							category="TailoringBenches"
+							]
+										</xpath>
+									</li>
+								</operations>
+							</match>
+						</li>
+					
+					</operations>
+				</match>
+			</Operation>
+		
+			
+			
+		</caseTrue>
+	</Operation>
+	
+</Patch>

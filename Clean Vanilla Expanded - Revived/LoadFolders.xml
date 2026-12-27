@@ -56,4 +56,25 @@
 		<li IfModActive="vanillaexpanded.vweq" IfModNotActive="CETeam.CombatExtended">1.6/VWE_Quickdraw</li>
 		<li IfModActive="oskarpotocki.vfe.medieval2">1.6/VFaE_Medieval_2</li>
 	</v1.6>
+	<v1.7>
+		<li>/</li>
+		<li>1.7</li>
+		<li IfModActive="imranfish.xmlextensions">1.7/XMLOptions</li>
+		<li IfModActive="VanillaExpanded.VFECore">1.7/VFE_Core</li>
+		<li IfModActive="vanillaexpanded.vfearchitect">1.7/VFE_Architect</li>
+		<li IfModActive="VanillaExpanded.vfefarming">1.7/VFE_Farming</li>
+		<li IfModActive="VanillaExpanded.vfemedical">1.7/VFE_Medical</li>
+		<li IfModActive="VanillaExpanded.vfepower">1.7/VFE_Power</li>
+		<li IfModActive="vanillaexpanded.vfeproduction">1.7/VFE_Production</li>
+		<li IfModActive="VanillaExpanded.vcef">1.7/VE_Fishing</li>
+		<li IfModActive="oskarpotocki.vfe.medieval2">1.7/VFaE_Medieval_2</li>
+		<li IfModActive="vanillaexpanded.varme">1.7/VE_Armour_Common</li>
+		<li IfModActive="vanillaexpanded.vwe">1.7/VWE_Common</li>
+		<li IfModActive="vanillaexpanded.vwe" IfModNotActive="rosaline.genericammoexperience">1.7/VWE_Guns</li>
+		<li IfModActive="vanillaexpanded.vwec">1.7/VWE_Coilguns_Common</li>
+		<li IfModActive="vanillaexpanded.varme" IfModNotActive="CETeam.CombatExtended">1.7/VE_Armour</li>
+		<li IfModActive="vanillaexpanded.vwe" IfModNotActive="CETeam.CombatExtended">1.7/VWE</li>
+		<li IfModActive="vanillaexpanded.vwec" IfModNotActive="CETeam.CombatExtended">1.7/VWE_Coilguns</li>
+		<li IfModActive="vanillaexpanded.vweq" IfModNotActive="CETeam.CombatExtended">1.7/VWE_Quickdraw</li>
+	</v1.7>
 </loadFolders>

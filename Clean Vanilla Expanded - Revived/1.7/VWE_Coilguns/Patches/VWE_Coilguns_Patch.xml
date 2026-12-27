@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+
+	<!-- Vanilla combat only. NOT loaded with Combat Extended. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/VEF.Weapons.ExpandableProjectileDef[defName="VWE_Bullet_GaussRifle" or defName="VWE_Bullet_GaussMagnum" or defName="VWE_Bullet_GaussLance"]/reachMaxRangeAlways</xpath>
+		<value>
+			<reachMaxRangeAlways>false</reachMaxRangeAlways>
+		</value>
+	</Operation>
+
+</Patch>

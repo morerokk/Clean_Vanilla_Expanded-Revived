@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Patch>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_GaussMagnum"]/recipeMaker/skillRequirements/Crafting</xpath>
+		<value>
+			<Crafting>7</Crafting>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VWE_Gun_GaussLance"]/recipeMaker/skillRequirements/Crafting</xpath>
+		<value>
+			<Crafting>9</Crafting>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ResearchProjectDef[defName="VWE_MassDrivers"]/hiddenPrerequisites</xpath>
+		<value>
+			<li>SniperTurret</li>
+		</value>
+	</Operation>
+
+</Patch>
